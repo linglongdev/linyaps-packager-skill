@@ -39,6 +39,14 @@ This skill covers three major workflows:
   Detailed guidance for package conversion.
 - `references/runtime.md`
   Base/runtime reference, including built-in package lists used for dependency filtering.
+- `references/compatibility-check-workflow.md`
+  Detailed guidance for the compatibility check and dependency fixing workflow.
+- `references/loongarch-world-compat.md`
+  LoongArch old-world / new-world ABI differences, how to tell them apart, and the runtime compatibility fix.
+- `references/loongarch-newworld-packaging.md`
+  Packaging workflow for LoongArch new-world apps (`org.deepin.base`).
+- `references/loongarch-oldworld-packaging.md`
+  Packaging workflow for LoongArch old-world binaries and debs (`org.deepin.foundation`).
 - `templates/simple.yaml`
   The manifest template used to render `linglong.yaml`.
 - `resources/linglong-schemas.json`

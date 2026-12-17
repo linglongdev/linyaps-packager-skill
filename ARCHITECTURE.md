@@ -28,7 +28,7 @@
 - `scripts/dependency_analyzer.py`：依赖分析模块
 - `scripts/dependency_fixer.py`：依赖修复模块
 - `scripts/build_flow_controller.py`：构建流程控制器
-- `references/compat-check-workflow.md`：兼容性测试工作流文档
+- `references/compatibility-check-workflow.md`：兼容性测试工作流文档
 
 ---
 
@@ -556,7 +556,7 @@ def test_build_flow_with_fix():
 
 ### 3. 工作流文档
 
-- `references/compact-check-workflow.md`：compact-check 工作流
+- `references/compatibility-check-workflow.md`：兼容性测试工作流
 - `references/project-build-workflow.md`：项目构建工作流
 - `references/pica-convert-workflow.md`：pica 转换工作流
 

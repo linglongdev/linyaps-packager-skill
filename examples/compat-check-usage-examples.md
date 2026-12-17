@@ -677,7 +677,7 @@ export PATH=/opt/linglong/bin:$PATH
 
 ### C. 相关文档
 
-- [Compact-Check 工作流](../references/compat-check-workflow.md)
+- [Compact-Check 工作流](../references/compatibility-check-workflow.md)
 - [项目构建工作流](../references/project-build-workflow.md)
 - [技能说明](../SKILL.md)
 - [架构文档](../ARCHITECTURE.md)
