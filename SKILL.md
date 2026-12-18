@@ -1,11 +1,14 @@
 ---
 name: 玲珑打包技能
-description: 用于生成或修复玲珑应用的 linglong.yaml，并完成源码项目、源码压缩包、URL、Git 仓库、deb、AppImage、Flatpak 的玲珑打包或转换。适合需要推断 build_depends、depends、base、runtime、build 规则，以及执行 ll-builder build/export 或 ll-pica 转换的场景。
+description: 用于生成或修复玲珑应用的 linglong.yaml，并完成源码项目、源码压缩包、URL、Git 仓库、deb、AppImage、Flatpak 的玲珑打包或转换。适合需要推断 build_depends、depends、base、runtime、build 规则，以及执行 ll-builder build/export 或 ll-pica 转换的场景。在 LoongArch 上打包或排查新旧世界兼容问题时，按技能内的新世界、旧世界两套流程处理。
 references:
   - references/project-build-workflow.md
   - references/pica-convert-workflow.md
   - references/runtime.md
-  - references/compat-check-workflow.md
+  - references/compatibility-check-workflow.md
+  - references/loongarch-world-compat.md
+  - references/loongarch-newworld-packaging.md
+  - references/loongarch-oldworld-packaging.md
 ---
 
 # 玲珑打包技能
@@ -23,6 +26,10 @@ references:
 - `ll-pica` 转换说明：`references/pica-convert-workflow.md`
 - base/runtime 包列表参考：`references/runtime.md`
 - 兼容性测试工作流：`references/compatibility-check-workflow.md`
+- LoongArch（`loong64`）打包，三篇文档：
+  - 新旧世界判别与运行期兼容：`references/loongarch-world-compat.md`
+  - 新世界应用打包：`references/loongarch-newworld-packaging.md`
+  - 旧世界应用打包：`references/loongarch-oldworld-packaging.md`
 - `linglong.yaml` 模板：`templates/simple.yaml`
 - 字段结构参考：`resources/linglong-schemas.json`
 - 兼容性测试模块：`scripts/compat_checker.py`
@@ -38,6 +45,9 @@ references:
 - `ll-cli` 由 `linglong-bin` 包提供；如果系统中没有安装，应先安装 `linglong-bin`。
 - 处理 `deb`、`appimage`、`flatpak` 时，系统中需要已安装 `linglong-pica`，并能直接调用 `ll-pica`。
 - 生成 `linglong.yaml` 时，应以 `templates/simple.yaml` 为基础，只替换模板中的内容，不额外拼接模板外的新字段。
+- 目标架构是 LoongArch（`loong64`）时，先用 `file` 确认输入属于新世界还是旧世界，再按对应的文档走：
+  新世界读 `references/loongarch-newworld-packaging.md`，旧世界读 `references/loongarch-oldworld-packaging.md`。
+  判别方法和运行期兼容问题见 `references/loongarch-world-compat.md`。
 
 ## 兼容性测试（Compatibility Check）和依赖修复
 
@@ -593,6 +603,7 @@ bash scripts/convert_package.sh flatpak org.kde.kate --build
 - Qt6 或 DTK6 项目：优先使用 `org.deepin.base/25.2.2` + `org.deepin.runtime.dtk/25.2.2`
 - Qt6 WebEngine 项目：优先使用 `org.deepin.base/25.2.2` + `org.deepin.runtime.webengine/25.2.2`
 - Qt5 或 DTK5 项目：优先使用 `org.deepin.base/23.1.0` + `org.deepin.runtime.dtk/23.1.0`
+- LoongArch 旧世界二进制只能使用 `org.deepin.foundation/20.0.0`，不能改用 `org.deepin.base`；详见 `references/loongarch-oldworld-packaging.md`。
 - 在确定版本系列后，优先通过 `ll-cli search ... --show-all-version` 查询远程仓库里的最新可用版本，再写入符合玲珑配置要求的三段式版本。
 - 过滤 `buildext` 依赖时，以 `references/runtime.md` 中记录的 base/runtime 已内置包为准；已由 base/runtime 提供的包不再重复写入 `buildext`。
 
@@ -602,3 +613,6 @@ bash scripts/convert_package.sh flatpak org.kde.kate --build
 - `ll-builder` 来自 `linglong-builder`，`ll-cli` 来自 `linglong-bin`。
 - 如果宿主工具支持从 skill 目录直接运行脚本，优先用本目录中的脚本入口；如果不支持，也可以直接手动执行上述命令。
 - `agents/openai.yaml` 这类宿主专用元数据不是本 skill 的必需部分；真正可迁移的是 `SKILL.md`、`scripts/` 和 `references/`。
+- LoongArch 上依赖 `org.deepin.foundation` 的应用启动即崩溃（退出码 133 或 139）时，是旧世界 ABI 与新世界内核不兼容。
+  先用 `lsmod | grep la_ow_syscall` 确认内核模块状态，未加载则执行 `sudo apt install liblol-dkms -y && sudo modprobe la_ow_syscall`。
+  不要通过修改玲珑包来解决，详见 `references/loongarch-world-compat.md`。

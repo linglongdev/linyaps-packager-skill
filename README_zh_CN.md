@@ -48,6 +48,14 @@
   包格式转换的详细说明。
 - `references/runtime.md`
   base/runtime 参考文档，同时提供内置包列表，用于过滤 `buildext` 里的重复依赖。
+- `references/compatibility-check-workflow.md`
+  兼容性测试与依赖修复工作流的详细说明。
+- `references/loongarch-world-compat.md`
+  LoongArch 新旧世界的 ABI 差异、判别方法与运行期兼容方案。
+- `references/loongarch-newworld-packaging.md`
+  LoongArch 新世界应用（`org.deepin.base`）的打包流程。
+- `references/loongarch-oldworld-packaging.md`
+  LoongArch 旧世界二进制 / deb（`org.deepin.foundation`）的打包流程。
 - `templates/simple.yaml`
   生成 `linglong.yaml` 时使用的模板。
 - `resources/linglong-schemas.json`
